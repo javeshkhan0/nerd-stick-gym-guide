@@ -229,7 +229,8 @@
         <tr><td><code>SKILL.md</code></td><td>Poora workflow: plan, pose, render, text, sound. Nayi comparison kaise banani hai</td></tr>
         <tr><td><code>make.py</code></td><td>Ek command: plan andar, final 1080×1920 video bahar</td></tr>
         <tr><td><code>rig.py</code></td><td>Mannequin, uski body movement (IK) aur exercises ki library</td></tr>
-        <tr><td><code>render_blender.py</code></td><td>Blender se figures, plates, spotlights aur floor render (Three.js chuna to Claude Three.js renderer add karega)</td></tr>
+        <tr><td><code>three/</code></td><td>Three.js renderer: Chrome/Edge me figures, plates, spotlights aur floor render (normal PC)</td></tr>
+        <tr><td><code>render_blender.py</code></td><td>Blender se wahi render (powerful PC, original tarika)</td></tr>
         <tr><td><code>compose.py</code></td><td>Har word, bar aur chip code se, taaki text kabhi na toote</td></tr>
         <tr><td><code>music.py</code></td><td>Beat aur sound effects, aapke PC par hi, free</td></tr>
         <tr><td><code>plan.json</code></td><td>"Light vs heavy" ka poora example plan</td></tr>
@@ -250,7 +251,8 @@
         <tr><td><b>RAM</b></td><td>8 GB chal jayegi</td><td>16 GB ya zyada</td></tr>
         <tr><td><b>Graphics</b></td><td>Integrated graphics chal jayega</td><td>Dedicated GPU (NVIDIA / AMD) behtar</td></tr>
         <tr><td><b>Download</b></td><td>Chhota (Node.js)</td><td>Bada (Blender, kai sau MB)</td></tr>
-        <tr><td><b>Look</b></td><td>Original se thoda alag ho sakta hai</td><td>Bilkul original jaisa</td></tr>
+        <tr><td><b>Speed</b> (17 sec video)</td><td>Lagbhag 25 second</td><td>Kai minute</td></tr>
+        <tr><td><b>Look</b></td><td>Original jaisa hi</td><td>Original look</td></tr>
       </table></div>
       <p>Ab Claude se zaroori tools install karwao:</p>
       <ol class="steps">
@@ -280,7 +282,7 @@
 1. Unzip it and move the folder stickfit-reel into ~/.claude/skills/. Make the skills folder if it doesn't exist.
 2. Check that ~/.claude/skills/stickfit-reel/SKILL.md exists.
 3. Check I have ffmpeg, Python 3, numpy, Pillow and a renderer (Node.js for Three.js, or Blender), and tell me what's missing. Ask me before installing anything.
-4. Ask me which renderer I want to use: Three.js (lighter, for a normal PC) or Blender (heavier, for a powerful PC, the skill's original renderer). If I choose Three.js, add a Three.js renderer to the skill: a script that renders the same mannequins, plates, spotlights and floor in a headless browser and saves the frames with the same size and file names the rest of the pipeline expects. If I choose Blender, use the skill as it is. Remember my choice for future videos.
+4. The skill can render with Three.js (lighter, for a normal PC) or Blender (heavier, for a powerful PC). Ask me which one I want, recommend one based on my PC, and remember my choice with --save.
 5. Tell me it's installed.
 
 Then ask me which comparison I want (like "Light vs heavy." or "Full vs half squat.") and use the stickfit-reel skill to make the video.</pre></div></li>
@@ -292,7 +294,7 @@ Then ask me which comparison I want (like "Light vs heavy." or "Full vs half squ
           <div class="prompt"><div class="prompt-h"><span>Prompt · Pehla video</span><button class="copy">Copy</button></div><pre>Full vs half squat.</pre></div>
           Claude plan likhega, aapke chune hue renderer (Three.js ya Blender) se render karega aur final MP4 bana dega.</li>
       </ol>
-      <div class="note"><b>Renderer badalna hai?</b><p>Kabhi bhi Claude ko bolo: "Use Blender for this video" ya "Use Three.js for this video". Three.js wala renderer Claude khud banata hai, isliye uska look original se thoda alag ho sakta hai. Pehla video dekh kar Claude ko bolo kya theek karna hai.</p></div>
+      <div class="note"><b>Renderer badalna hai?</b><p>Kabhi bhi Claude ko bolo: "Use Blender for this video" ya "Use Three.js for this video". Dono renderer skill me pehle se bane hain aur dono ka look lagbhag same hai. Three.js bahut tez hai, Blender original tarika hai.</p></div>
       <div class="note warn"><b>Render me time lagta hai</b><p>Video aapke PC par hi render hoti hai, isliye PC ki speed ke hisaab se kuch minute lag sakte hain. Beech me Claude ko band mat karna.</p></div>
     </section>
 
@@ -344,7 +346,7 @@ Before rendering, show me the study and the numbers you will use. If you can't f
       <ul class="check">
         <li><label><input type="checkbox"><span>Prompt 1: FFmpeg, Python, numpy, Pillow + renderer (Three.js ya Blender) install, versions check</span></label></li>
         <li><label><input type="checkbox"><span>WhatsApp group se stickfit-reel-skill.zip Downloads me li</span></label></li>
-        <li><label><input type="checkbox"><span>Prompt 2: skill install ho gayi, renderer choose kiya</span></label></li>
+        <li><label><input type="checkbox"><span>Prompt 2: skill install ho gayi, Claude ke poochne par renderer choose kiya</span></label></li>
       </ul>
       <h3>Har video</h3>
       <ul class="check">
