@@ -209,7 +209,7 @@
     <section id="s1">
       <h2><span class="n">1</span>Yeh format kya hai</h2>
       <p class="lead">Gym ka "A vs B" format: do bina chehre wale white mannequins spotlight ke neeche ek hi lift do tarah se karte hain. Upar do rang ki headline poochti hai kaunsa better hai, "Week 1 of 8" aage badhta hai, result bars badhte hain, aur end me verdict us study ke naam ke saath aata hai jisse result liya gaya.</p>
-      <p>Ek gym app ka account is format se har video par millions views le raha hai. Yeh skill wahi video <b>100% Claude</b> se banati hai: Claude plan likhta hai, Python har frame ka pose banata hai, <b>Three.js</b> (ya chaho to free <b>Blender</b>) figures render karta hai, aur code har word likhta hai.</p>
+      <p>Ek gym app ka account is format se har video par millions views le raha hai. Yeh skill wahi video <b>100% Claude</b> se banati hai: Claude plan likhta hai, Python har frame ka pose banata hai, <b>Three.js</b> ya free <b>Blender</b> (aapki choice) figures render karta hai, aur code har word likhta hai.</p>
       <div class="note"><b>Sabse badi baat</b><p>Koi AI image ya video model use nahi hota. Na API key, na credits, na subscription. Sab kuch aapke PC par chalta hai.</p></div>
     </section>
 
@@ -218,8 +218,8 @@
       <div class="tbl"><table>
         <tr><th>Tool</th><th>Kaam</th></tr>
         <tr><td><b>Claude Code</b> + <b>stickfit-reel skill</b></td><td>Plan likhna aur poora video ek command me banana</td></tr>
-        <tr><td><b>Three.js</b> + <b>Node.js</b> (recommended)</td><td>Mannequins, plates, spotlights aur floor render karna. Halka aur fast setup</td></tr>
-        <tr><td><b>Blender</b> (optional)</td><td>Wahi render, original skill wala tarika. Bada download, isliye sirf zaroorat ho to</td></tr>
+        <tr><td><b>Three.js</b> + <b>Node.js</b></td><td>Render karna, <b>normal PC / laptop</b> ke liye. Halka aur fast setup</td></tr>
+        <tr><td><b>Blender</b> (free)</td><td>Render karna, <b>powerful PC</b> ke liye. Original skill wala tarika, bada download</td></tr>
         <tr><td><b>Python 3</b> + <b>numpy</b> + <b>Pillow</b></td><td>Poses, text, bars aur chips banana</td></tr>
         <tr><td><b>FFmpeg</b></td><td>Frames + sound jod kar final MP4 banana</td></tr>
       </table></div>
@@ -229,7 +229,7 @@
         <tr><td><code>SKILL.md</code></td><td>Poora workflow: plan, pose, render, text, sound. Nayi comparison kaise banani hai</td></tr>
         <tr><td><code>make.py</code></td><td>Ek command: plan andar, final 1080×1920 video bahar</td></tr>
         <tr><td><code>rig.py</code></td><td>Mannequin, uski body movement (IK) aur exercises ki library</td></tr>
-        <tr><td><code>render_blender.py</code></td><td>Blender se figures, plates, spotlights aur floor render (Three.js renderer Claude setup me add karega)</td></tr>
+        <tr><td><code>render_blender.py</code></td><td>Blender se figures, plates, spotlights aur floor render (Three.js chuna to Claude Three.js renderer add karega)</td></tr>
         <tr><td><code>compose.py</code></td><td>Har word, bar aur chip code se, taaki text kabhi na toote</td></tr>
         <tr><td><code>music.py</code></td><td>Beat aur sound effects, aapke PC par hi, free</td></tr>
         <tr><td><code>plan.json</code></td><td>"Light vs heavy" ka poora example plan</td></tr>
@@ -243,18 +243,33 @@
       <p>Setup sirf ek baar karna hai. Steps <b>isi order</b> me follow karo.</p>
 
       <h3><span class="part">Part A</span>PC ke zaroori tools (sabse pehle)</h3>
-      <p>Beginners ke PC me aksar Node.js, Python ya FFmpeg nahi hote. Pehle Claude se install karwa lo. Hum <b>Three.js</b> use karenge, kyunki yeh Blender se bahut halka hai.</p>
+      <p>Render ke liye do raaste hain: <b>Three.js</b> ya <b>Blender</b>. Koi default nahi hai: setup ke time <b>Claude aapse poochhega</b> ki kaunsa use karna hai, aur aapke PC ke specs dekh kar suggest bhi karega. Pehle yeh table dekh lo:</p>
+      <div class="tbl"><table>
+        <tr><th></th><th>Three.js</th><th>Blender</th></tr>
+        <tr><td><b>Kiske liye</b></td><td>Normal PC / laptop</td><td>Heavy / gaming PC</td></tr>
+        <tr><td><b>RAM</b></td><td>8 GB chal jayegi</td><td>16 GB ya zyada</td></tr>
+        <tr><td><b>Graphics</b></td><td>Integrated graphics chal jayega</td><td>Dedicated GPU (NVIDIA / AMD) behtar</td></tr>
+        <tr><td><b>Download</b></td><td>Chhota (Node.js)</td><td>Bada (Blender, kai sau MB)</td></tr>
+        <tr><td><b>Look</b></td><td>Original se thoda alag ho sakta hai</td><td>Bilkul original jaisa</td></tr>
+      </table></div>
+      <p>Ab Claude se zaroori tools install karwao:</p>
       <ol class="steps">
         <li><b>Claude Code kholo</b> ek nayi khaali folder me.</li>
         <li><b>Yeh prompt paste karo:</b>
-          <div class="prompt"><div class="prompt-h"><span>Prompt 1 · PC tools</span><button class="copy">Copy</button></div><pre>Check my PC and install everything I need to render videos locally. Check if these are installed: Node.js (LTS), FFmpeg, Python 3, and the Python packages numpy and Pillow. Install whatever is missing (on Windows use winget and pip, on Mac use Homebrew and pip) and make sure Node.js, FFmpeg and Python are added to PATH so they work from the command line. Do not install Blender: I will render with Three.js in a headless browser instead. When done, verify each tool by showing its version.</pre></div>
+          <div class="prompt"><div class="prompt-h"><span>Prompt 1 · PC tools</span><button class="copy">Copy</button></div><pre>Check my PC and install everything I need to render videos locally.
+
+1. Check my PC specs (RAM, graphics card, free disk space) and show them to me.
+2. Check if these are installed: FFmpeg, Python 3, and the Python packages numpy and Pillow. Install whatever is missing (on Windows use winget and pip, on Mac use Homebrew and pip) and add them to PATH.
+3. Ask me which renderer I want to use, and recommend one based on my PC specs:
+   - Three.js: for a normal PC or laptop. Needs Node.js (LTS). Small download, renders fast.
+   - Blender: for a powerful PC with a good graphics card. Free from blender.org, big download, matches the original look exactly.
+   Wait for my answer, then install only the one I choose and add it to PATH.
+4. When done, verify each tool by showing its version.</pre></div>
           Claude permission maange to "Yes" karo.</li>
         <li><b>Check karo sab install hua ya nahi:</b>
-          <div class="prompt"><div class="prompt-h"><span>Prompt · Check</span><button class="copy">Copy</button></div><pre>Show me the versions of Node.js, FFmpeg, Python, numpy and Pillow to confirm everything is installed.</pre></div></li>
+          <div class="prompt"><div class="prompt-h"><span>Prompt · Check</span><button class="copy">Copy</button></div><pre>Show me the versions of FFmpeg, Python, numpy, Pillow and the renderer I chose (Node.js for Three.js, or Blender) to confirm everything is installed.</pre></div></li>
       </ol>
-      <div class="note"><b>Blender chahiye? (optional)</b><p>Original skill Blender se render karti hai. Bilkul original jaisa look chahiye to Blender bhi install kar sakte ho:</p></div>
-      <div class="prompt"><div class="prompt-h"><span>Optional · Blender</span><button class="copy">Copy</button></div><pre>Install Blender (free, from blender.org) on my PC and add it to PATH so it works from the command line, then show me its version.</pre></div>
-      <div class="note"><b>Agar kuch fail ho jaye</b><p>Claude ko error dikhakar likho: "This failed, please fix it and try again." Node.js aur FFmpeg chhote downloads hain, jaldi ho jayenge.</p></div>
+      <div class="note"><b>Agar kuch fail ho jaye</b><p>Claude ko error dikhakar likho: "This failed, please fix it and try again." Blender chuna hai to download bada hai, internet slow ho to time lagega.</p></div>
 
       <h3><span class="part">Part B</span>stickfit-reel skill install karo</h3>
       <ol class="steps" style="--start:3">
@@ -264,8 +279,8 @@
 
 1. Unzip it and move the folder stickfit-reel into ~/.claude/skills/. Make the skills folder if it doesn't exist.
 2. Check that ~/.claude/skills/stickfit-reel/SKILL.md exists.
-3. Check I have Node.js, ffmpeg, Python 3, numpy and Pillow, and tell me what's missing. Ask me before installing anything.
-4. This skill renders the figures with Blender by default. I want to use Three.js instead because it is lighter. Add a Three.js renderer to the skill: a script that renders the same mannequins, plates, spotlights and floor in a headless browser and saves the frames with the same size and file names the rest of the pipeline expects. Make Three.js the default and keep Blender as an option.
+3. Check I have ffmpeg, Python 3, numpy, Pillow and a renderer (Node.js for Three.js, or Blender), and tell me what's missing. Ask me before installing anything.
+4. Ask me which renderer I want to use: Three.js (lighter, for a normal PC) or Blender (heavier, for a powerful PC, the skill's original renderer). If I choose Three.js, add a Three.js renderer to the skill: a script that renders the same mannequins, plates, spotlights and floor in a headless browser and saves the frames with the same size and file names the rest of the pipeline expects. If I choose Blender, use the skill as it is. Remember my choice for future videos.
 5. Tell me it's installed.
 
 Then ask me which comparison I want (like "Light vs heavy." or "Full vs half squat.") and use the stickfit-reel skill to make the video.</pre></div></li>
@@ -275,11 +290,9 @@ Then ask me which comparison I want (like "Light vs heavy." or "Full vs half squ
       <ol class="steps" style="--start:5">
         <li><b>Claude jab poochhe, comparison bata do.</b> Bas ek line:
           <div class="prompt"><div class="prompt-h"><span>Prompt · Pehla video</span><button class="copy">Copy</button></div><pre>Full vs half squat.</pre></div>
-          Claude plan likhega, Three.js se render karega aur final MP4 bana dega.</li>
+          Claude plan likhega, aapke chune hue renderer (Three.js ya Blender) se render karega aur final MP4 bana dega.</li>
       </ol>
-      <p>Blender install kiya hai aur usi se render karna hai? To yeh likho:</p>
-      <div class="prompt"><div class="prompt-h"><span>Prompt · Blender se render</span><button class="copy">Copy</button></div><pre>Full vs half squat. Render it with Blender instead of Three.js.</pre></div>
-      <div class="note"><b>Three.js vs Blender</b><p>Three.js wala renderer Claude setup ke time khud banata hai, isliye look original (Blender) se thoda alag ho sakta hai. Pehla video dekh kar Claude ko bolo kya theek karna hai (lighting, figure, colours). Bilkul original jaisa look chahiye to Blender use karo.</p></div>
+      <div class="note"><b>Renderer badalna hai?</b><p>Kabhi bhi Claude ko bolo: "Use Blender for this video" ya "Use Three.js for this video". Three.js wala renderer Claude khud banata hai, isliye uska look original se thoda alag ho sakta hai. Pehla video dekh kar Claude ko bolo kya theek karna hai.</p></div>
       <div class="note warn"><b>Render me time lagta hai</b><p>Video aapke PC par hi render hoti hai, isliye PC ki speed ke hisaab se kuch minute lag sakte hain. Beech me Claude ko band mat karna.</p></div>
     </section>
 
@@ -289,7 +302,7 @@ Then ask me which comparison I want (like "Light vs heavy." or "Full vs half squ
       <div class="beats">
         <div class="beat"><div class="k">1</div><div><b>Plan:</b> Claude <code>plan.json</code> likhta hai: headline, dono side ke naam, kitne weeks, kaunse muscles ke bars, final numbers aur study.</div></div>
         <div class="beat"><div class="k">2</div><div><b>Pose:</b> Python har frame me mannequin ka pose banata hai (squat neeche-upar, light vs heavy plates).</div></div>
-        <div class="beat"><div class="k">3</div><div><b>Render:</b> Three.js (ya Blender) spotlight, floor aur figures render karta hai.</div></div>
+        <div class="beat"><div class="k">3</div><div><b>Render:</b> Three.js ya Blender (jo aapne chuna) spotlight, floor aur figures render karta hai.</div></div>
         <div class="beat"><div class="k">4</div><div><b>Text:</b> code headline, "Week X of Y", result bars aur chips draw karta hai, isliye spelling kabhi nahi bigadti.</div></div>
         <div class="beat"><div class="k">5</div><div><b>Sound:</b> beat aur sound effects PC par hi bante hain, phir FFmpeg final 1080×1920 MP4 bana deta hai.</div></div>
       </div>
@@ -329,9 +342,9 @@ Before rendering, show me the study and the numbers you will use. If you can't f
       <p style="color:var(--muted)">Tick karte jao, aapki progress isi browser me save rehti hai.</p>
       <h3 style="margin-top:10px">Setup (ek baar)</h3>
       <ul class="check">
-        <li><label><input type="checkbox"><span>Prompt 1: Node.js, FFmpeg, Python, numpy, Pillow install + versions check (Blender optional)</span></label></li>
+        <li><label><input type="checkbox"><span>Prompt 1: FFmpeg, Python, numpy, Pillow + renderer (Three.js ya Blender) install, versions check</span></label></li>
         <li><label><input type="checkbox"><span>WhatsApp group se stickfit-reel-skill.zip Downloads me li</span></label></li>
-        <li><label><input type="checkbox"><span>Prompt 2: skill install + Three.js renderer add ho gaya</span></label></li>
+        <li><label><input type="checkbox"><span>Prompt 2: skill install ho gayi, renderer choose kiya</span></label></li>
       </ul>
       <h3>Har video</h3>
       <ul class="check">
